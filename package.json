@@ -1,0 +1,136 @@
+{
+  "name": "react-to-vue",
+  "displayName": "React to Vue Converter",
+  "description": "Automatically converts React JSX/TSX components to Vue 3 Single File Components (SFC) with Composition API",
+  "version": "1.0.0",
+  "publisher": "prashantkushwah",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prashantkushwah/react-to-vue"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "react",
+    "vue",
+    "converter",
+    "jsx",
+    "tsx",
+    "migration"
+  ],
+  "activationEvents": [
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:typescript"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "reactToVue.convertFile",
+        "title": "React → Vue: Convert Current File",
+        "category": "React to Vue"
+      },
+      {
+        "command": "reactToVue.convertSelection",
+        "title": "React → Vue: Convert Selected Code",
+        "category": "React to Vue"
+      },
+      {
+        "command": "reactToVue.convertWorkspace",
+        "title": "React → Vue: Convert All Files in Workspace",
+        "category": "React to Vue"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "reactToVue.convertFile",
+          "when": "resourceExtname == .jsx || resourceExtname == .tsx",
+          "group": "1_modification"
+        },
+        {
+          "command": "reactToVue.convertSelection",
+          "when": "editorHasSelection && (resourceExtname == .jsx || resourceExtname == .tsx)",
+          "group": "1_modification"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "reactToVue.convertFile",
+          "when": "resourceExtname == .jsx || resourceExtname == .tsx",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "reactToVue.convertFile",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorTextFocus && (resourceExtname == .jsx || resourceExtname == .tsx)"
+      }
+    ],
+    "configuration": {
+      "title": "React to Vue Converter",
+      "properties": {
+        "reactToVue.useCompositionAPI": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use Vue 3 Composition API (<script setup>) instead of Options API"
+        },
+        "reactToVue.useTypeScript": {
+          "type": "boolean",
+          "default": true,
+          "description": "Generate TypeScript in the <script> block"
+        },
+        "reactToVue.openResultInNewTab": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the converted Vue file in a new editor tab beside the original"
+        },
+        "reactToVue.outputDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Output directory for converted files. Leave empty to save alongside the source file."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/babel__generator": "^7.27.0",
+    "@types/babel__traverse": "^7.20.0",
+    "@types/node": "^18.0.0",
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.2.3",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/vsce": "^2.19.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@babel/generator": "^7.23.0",
+    "@babel/parser": "^7.23.0",
+    "@babel/traverse": "^7.23.0",
+    "@babel/types": "^7.23.0",
+    "veaury": "^2.6.3"
+  }
+}
